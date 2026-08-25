@@ -1,0 +1,35 @@
+{# 整批复核后刷新顶部状态条（htmx 局部替换）。 #}
+<div class="card" id="status-bar">
+  <div class="meta-row">
+    <div class="meta-item">
+      <div class="k">run_id</div>
+      <div class="v" title="{{ run_id }}">{{ run_id[:8] }}…</div>
+    </div>
+    <div class="meta-item">
+      <div class="k">状态</div>
+      <div class="v">
+        <span class="badge {{ state }}">{{ state }}</span>
+      </div>
+    </div>
+    <div class="meta-item">
+      <div class="k">复核人</div>
+      <div class="v">{{ reviewer }}</div>
+    </div>
+    <div class="meta-item">
+      <div class="k">复核时间</div>
+      <div class="v">{{ confirmed_at }}</div>
+    </div>
+    <div class="meta-item">
+      <div class="k">high</div>
+      <div class="v"><span class="badge high">{{ summary.high }}</span></div>
+    </div>
+    <div class="meta-item">
+      <div class="k">med</div>
+      <div class="v"><span class="badge med">{{ summary.med }}</span></div>
+    </div>
+    <div class="meta-item">
+      <div class="k">low</div>
+      <div class="v"><span class="badge low">{{ summary.low }}</span></div>
+    </div>
+  </div>
+</div>

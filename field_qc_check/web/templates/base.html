@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}质控现场指标核对系统{% endblock %}</title>
+  <style>
+    /* 极简内联 CSS，避免外部依赖 */
+    :root {
+      --bg: #f7f8fa;
+      --fg: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --hi: #b91c1c;
+      --med: #b45309;
+      --low: #4b5563;
+      --hi-bg: #fee2e2;
+      --med-bg: #fef3c7;
+      --low-bg: #f3f4f6;
+      --ok: #047857;
+      --ok-bg: #d1fae5;
+      --primary: #1d4ed8;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                   "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    header.topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    header.topbar h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    header.topbar .sub {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    header.topbar nav {
+      margin-left: auto;
+      display: flex;
+      gap: 12px;
+    }
+    header.topbar nav a {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 13px;
+    }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 24px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .meta-row .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .meta-row .meta-item .k {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .meta-row .meta-item .v {
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .badge.proposed { background: var(--low-bg); color: var(--low); }
+    .badge.confirmed { background: var(--ok-bg); color: var(--ok); }
+    .badge.exported { background: var(--hi-bg); color: var(--hi); }
+    .badge.high { background: var(--hi-bg); color: var(--hi); }
+    .badge.med { background: var(--med-bg); color: var(--med); }
+    .badge.low { background: var(--low-bg); color: var(--low); }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .filter-bar .label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-right: 4px;
+    }
+    .filter-bar button {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 4px 12px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .filter-bar button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    table.qc-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+    table.qc-table th,
+    table.qc-table td {
+      border-bottom: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 13px;
+    }
+    table.qc-table th {
+      background: #f9fafb;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    table.qc-table tr.row-high { background: rgba(254, 226, 226, 0.35); }
+    table.qc-table tr.row-med { background: rgba(254, 243, 199, 0.35); }
+    table.qc-table tr.row-confirmed {
+      color: var(--muted);
+    }
+    table.qc-table tr.row-confirmed td:first-child::before {
+      content: "✓ ";
+      color: var(--ok);
+      font-weight: 600;
+    }
+    .confirm-form {
+      margin: 0;
+    }
+    .confirm-form .reviewer {
+      width: 80px;
+      padding: 2px 4px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      font-size: 12px;
+    }
+    .confirm-form button {
+      padding: 2px 8px;
+      background: var(--ok);
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .confirm-form button:disabled {
+      background: var(--muted);
+      cursor: not-allowed;
+    }
+    .notice {
+      background: var(--ok-bg);
+      color: var(--ok);
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .empty {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer {
+      padding: 20px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+  <script src="https://unpkg.com/htmx.org@1.9.10"
+          integrity="sha384-D1Kt99CQMDuVetoL1lrYwg5t+9QdHe7NLX/SoJYkXDFfX37iInKRy8xVcLsjw=="
+          crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>质控现场指标核对系统</h1>
+      <div class="sub">上传指标 Excel + 制度红线 → 异常残差表 + 整改优先级</div>
+    </div>
+    <nav>
+      <a href="/runs">run 列表</a>
+      <a href="/api/v1/health" target="_blank">API 健康</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    本轮不鉴权，仅供内网 / 测试使用。残差归因仅供质控核对，最终签字以人工为准。
+  </footer>
+</body>
+</html>

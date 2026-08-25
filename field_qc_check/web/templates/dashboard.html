@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}残差核对 · {{ run_id[:8] }} · 质控现场指标核对系统{% endblock %}
+
+{% block content %}
+
+<div class="card">
+  <h2>本次核对概览</h2>
+  <div class="meta-row">
+    <div class="meta-item">
+      <div class="k">run_id</div>
+      <div class="v" title="{{ run_id }}">{{ run_id[:8] }}…</div>
+    </div>
+    <div class="meta-item">
+      <div class="k">制度口径版本</div>
+      <div class="v">{{ policy_version or "—" }}</div>
+    </div>
+    <div class="meta-item">
+      <div class="k">制度来源</div>
+      <div class="v">{{ source or "—" }}</div>
+    </div>
+    <div class="meta-item">
+      <div class="k">状态</div>
+      <div class="v">
+        <span class="badge {{ state }}">{{ state }}</span>
+      </div>
+    </div>
+    <div class="meta-item">
+      <div class="k">复核人</div>
+      <div class="v">{{ reviewer or "—" }}</div>
+    </div>
+    <div class="meta-item">
+      <div class="k">复核时间</div>
+      <div class="v">{{ confirmed_at or "—" }}</div>
+    </div>
+  </div>
+  <div class="meta-row">
+    <div class="meta-item">
+      <div class="k">残差行总数</div>
+      <div class="v">{{ summary.total }}</div>
+    </div>
+    <div class="meta-item">
+      <div class="k">high（必整改）</div>
+      <div class="v">
+        <span class="badge high">{{ summary.high }}</span>
+      </div>
+    </div>
+    <div class="meta-item">
+      <div class="k">med（观察项）</div>
+      <div class="v">
+        <span class="badge med">{{ summary.med }}</span>
+      </div>
+    </div>
+    <div class="meta-item">
+      <div class="k">low（仅留底）</div>
+      <div class="v">
+        <span class="badge low">{{ summary.low }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if notice %}
+<div class="notice">{{ notice }}</div>
+{% endif %}
+
+<div class="card">
+  <h2>异常残差清单</h2>
+  <div class="filter-bar">
+    <span class="label">优先级筛选：</span>
+    {% for p in priority_filters %}
+    <button
+      hx-get="/runs/{{ run_id }}/rows?priority={{ p }}"
+      hx-target="#rows-container"
+      hx-swap="innerHTML"
+      hx-push-url="false"
+      class="{{ 'active' if p == priority else '' }}">
+      {% if p == 'all' %}全部{% elif p == 'high' %}仅 high{% elif p == 'med' %}仅 med{% else %}仅 low{% endif %}
+      （{{ {'all': summary.total, 'high': summary.high, 'med': summary.med, 'low': summary.low}[p] }}）
+    </button>
+    {% endfor %}
+  </div>
+
+  <div id="rows-container">
+    {% include "_rows.html" %}
+  </div>
+</div>
+
+{% endblock %}

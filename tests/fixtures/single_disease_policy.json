@@ -1,0 +1,46 @@
+{
+  "policy_version": "v3.0",
+  "source": "院内单病种月报",
+  "entries": [
+    {
+      "indicator": "avg_los_days",
+      "lower_bound": 5,
+      "upper_bound": 12,
+      "unit": "days",
+      "version": "v3.0",
+      "source": "单病种路径"
+    },
+    {
+      "indicator": "antibiotic_use_rate",
+      "lower_bound": 0,
+      "upper_bound": 60,
+      "unit": "percent",
+      "version": "v3.0",
+      "source": "抗菌药整治"
+    },
+    {
+      "indicator": "complication_rate",
+      "lower_bound": 0,
+      "upper_bound": 5,
+      "unit": "percent",
+      "version": "v3.0",
+      "source": "质控办"
+    },
+    {
+      "indicator": "readmission_30d",
+      "lower_bound": 0,
+      "upper_bound": 8,
+      "unit": "percent",
+      "version": "v3.0",
+      "source": "医疗质量通报"
+    },
+    {
+      "indicator": "mortality",
+      "lower_bound": 0,
+      "upper_bound": 1.5,
+      "unit": "percent",
+      "version": "v3.0",
+      "source": "医疗质量通报"
+    }
+  ]
+}

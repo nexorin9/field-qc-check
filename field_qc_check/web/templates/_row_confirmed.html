@@ -1,0 +1,14 @@
+{# 单行复核完成后的 htmx 局部片段：替换原 <tr>。 #}
+<tr id="row-{{ loop_index or 0 }}" class="row-confirmed">
+  <td colspan="9" style="color: var(--muted);">
+    {% if indicator %}<span>{{ indicator }}</span> · {% endif %}
+    <span class="badge confirmed">已复核</span>
+    <span style="margin-left:8px;">
+      复核人：<strong>{{ reviewer }}</strong>
+      {% if confirmed_at %}· {{ confirmed_at }}{% endif %}
+    </span>
+  </td>
+  <td>
+    <span class="badge confirmed" id="confirm-status-{{ loop_index or 0 }}">已复核</span>
+  </td>
+</tr>

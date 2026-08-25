@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}run 列表 · 质控现场指标核对系统{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h2>历史核对 run</h2>
+  {% if runs %}
+  <table class="qc-table">
+    <thead>
+      <tr>
+        <th>run_id</th>
+        <th>口径版本</th>
+        <th>状态</th>
+        <th>复核人</th>
+        <th>残差摘要</th>
+        <th>创建时间</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in runs %}
+      <tr>
+        <td title="{{ r.run_id }}">{{ r.run_id[:8] }}…</td>
+        <td>{{ r.policy_version or "—" }}</td>
+        <td><span class="badge {{ r.state }}">{{ r.state }}</span></td>
+        <td>{{ r.reviewer or "—" }}</td>
+        <td>
+          <span class="badge high">{{ r.summary.get("high", 0) }}</span>
+          <span class="badge med">{{ r.summary.get("med", 0) }}</span>
+          <span class="badge low">{{ r.summary.get("low", 0) }}</span>
+          / {{ r.summary.get("total", 0) }}
+        </td>
+        <td>{{ r.created_at }}</td>
+        <td>
+          <a href="{{ r.dashboard_url }}">查看 →</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty">
+    暂无 run。请先用 CLI <code>fqcheck solve</code> 或 HTTP
+    <code>POST /api/v1/solve</code> 上传一份指标 Excel 与制度红线。
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

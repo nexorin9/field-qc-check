@@ -1,0 +1,38 @@
+{
+  "policy_version": "v4.0",
+  "source": "院感科",
+  "entries": [
+    {
+      "indicator": "infection_rate",
+      "lower_bound": 0,
+      "upper_bound": 2,
+      "unit": "percent",
+      "version": "v4.0",
+      "source": "院感月报"
+    },
+    {
+      "indicator": "antibiotic_use_rate",
+      "lower_bound": 0,
+      "upper_bound": 60,
+      "unit": "percent",
+      "version": "v4.0",
+      "source": "抗菌药（院感联动）"
+    },
+    {
+      "indicator": "critical_value_response_min",
+      "lower_bound": 0,
+      "upper_bound": 15,
+      "unit": "count",
+      "version": "v4.0",
+      "source": "危急值响应（按分钟计）"
+    },
+    {
+      "indicator": "pathology_match_rate",
+      "lower_bound": 95,
+      "upper_bound": 100,
+      "unit": "percent",
+      "version": "v4.0",
+      "source": "病理符合率"
+    }
+  ]
+}

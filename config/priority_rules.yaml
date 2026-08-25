@@ -1,0 +1,29 @@
+# priority_rules.yaml — 默认优先级规则（任务 20）
+#
+# 顺序敏感（自上而下短路求值）。
+# - bound_violated：命中后强制返回 rule.level，不受 unobserved 降档影响
+# - z_score>=N / z_score<=N：首个匹配胜，作为 base level
+# - unobserved：对 base level 降一档（low 不再降）
+#
+# 修改本文件即可调整规则，无需改代码。
+
+rules:
+  - name: bound_violated_force_high
+    condition: bound_violated
+    level: high
+    note: 制度红线越界 → 强制 high（不受缺字段降档影响）
+
+  - name: z_score_ge_2
+    condition: "z_score>=2"
+    level: high
+    note: "|z| ≥ 2 → high"
+
+  - name: z_score_ge_1
+    condition: "z_score>=1"
+    level: med
+    note: "|z| ≥ 1 → med"
+
+  - name: unobserved_downgrade
+    condition: unobserved
+    level: low
+    note: 缺字段 → 在基础级别上降一档（low 不再降）

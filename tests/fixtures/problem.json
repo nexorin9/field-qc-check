@@ -1,0 +1,57 @@
+{
+  "policy_version": "v1.0",
+  "baseline_window_months": 6,
+  "parameters": [
+    {
+      "indicator": "antibiotic_use_rate",
+      "baseline": 55.0,
+      "weight": 1.0
+    },
+    {
+      "indicator": "avg_los_days",
+      "baseline": 8.5,
+      "weight": 1.0
+    }
+  ],
+  "bounds": [
+    {
+      "indicator": "antibiotic_use_rate",
+      "lower": 0,
+      "upper": 60,
+      "unit": "percent"
+    },
+    {
+      "indicator": "avg_los_days",
+      "lower": 3,
+      "upper": 14,
+      "unit": "days"
+    }
+  ],
+  "residuals": [
+    {
+      "department_code": "D001",
+      "department_name": "呼吸内科",
+      "disease_icd10": "J18.901",
+      "month": "2025-06",
+      "indicator": "antibiotic_use_rate",
+      "observed": 72.5,
+      "baseline": 55.0,
+      "residual": 17.5,
+      "z_score": 2.8,
+      "priority": "high",
+      "bound_violated": true,
+      "unobserved": false,
+      "policy_version": "v1.0",
+      "source": "卫健委抗菌药专项整治"
+    }
+  ],
+  "weights": [
+    {
+      "department_code": "D001",
+      "disease_icd10": "J18.901",
+      "month": "2025-06",
+      "indicator": "antibiotic_use_rate",
+      "weight": 1.0
+    }
+  ]
+}

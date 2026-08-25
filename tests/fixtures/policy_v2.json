@@ -1,0 +1,46 @@
+{
+  "policy_version": "v2.0",
+  "source": "院内+卫健委 v2 升级",
+  "entries": [
+    {
+      "indicator": "antibiotic_use_rate",
+      "lower_bound": 0,
+      "upper_bound": 50,
+      "unit": "percent",
+      "version": "v2.0",
+      "source": "卫健委抗菌药专项整治 v2（收紧 10 个百分点）"
+    },
+    {
+      "indicator": "avg_los_days",
+      "lower_bound": 3,
+      "upper_bound": 12,
+      "unit": "days",
+      "version": "v2.0",
+      "source": "院内单病种路径 v2"
+    },
+    {
+      "indicator": "complication_rate",
+      "lower_bound": 0,
+      "upper_bound": 3,
+      "unit": "percent",
+      "version": "v2.0",
+      "source": "院内质控办 v2"
+    },
+    {
+      "indicator": "mortality",
+      "lower_bound": 0,
+      "upper_bound": 1.0,
+      "unit": "percent",
+      "version": "v2.0",
+      "source": "院内医疗质量通报 v2"
+    },
+    {
+      "indicator": "readmission_30d",
+      "lower_bound": 0,
+      "upper_bound": 6,
+      "unit": "percent",
+      "version": "v2.0",
+      "source": "院内医疗质量通报 v2"
+    }
+  ]
+}

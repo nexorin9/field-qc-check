@@ -1,0 +1,63 @@
+{% if rows %}
+<table class="qc-table">
+  <thead>
+    <tr>
+      <th>科室</th>
+      <th>单病种</th>
+      <th>月份</th>
+      <th>指标</th>
+      <th>观测值</th>
+      <th>基线</th>
+      <th>残差</th>
+      <th>z_score</th>
+      <th>优先级</th>
+      <th>复核</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr id="row-{{ loop.index0 }}" class="row-{{ r.priority }} {% if confirmed %}row-confirmed{% endif %}">
+      <td>{{ r.department_name or r.department_code }}</td>
+      <td>{{ r.disease_icd10 }}</td>
+      <td>{{ r.month }}</td>
+      <td>
+        {{ r.indicator }}
+        {% if r.bound_violated %}<span class="badge high" title="制度红线越界">超线</span>{% endif %}
+        {% if r.unobserved %}<span class="badge low" title="原指标缺失">缺字段</span>{% endif %}
+      </td>
+      <td>{{ r.observed }}</td>
+      <td>{{ r.baseline }}</td>
+      <td>{{ r.residual }}</td>
+      <td>{{ r.z_score }}</td>
+      <td>
+        <span class="badge {{ r.priority }}">{{ r.priority }}</span>
+      </td>
+      <td>
+        {% if confirmed %}
+          <span class="badge confirmed" id="confirm-status-{{ loop.index0 }}">已复核</span>
+        {% else %}
+          <form
+            class="confirm-form"
+            hx-post="/runs/{{ run_id }}/confirm-row"
+            hx-target="#row-{{ loop.index0 }}"
+            hx-swap="outerHTML"
+            style="display:flex; gap:4px; align-items:center;">
+            <input
+              type="text"
+              name="reviewer"
+              class="reviewer"
+              placeholder="复核人"
+              value=""
+              required>
+            <input type="hidden" name="indicator" value="{{ r.indicator }}">
+            <button type="submit">复核</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty">当前筛选下没有残差行。</div>
+{% endif %}

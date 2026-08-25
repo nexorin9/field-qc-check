@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "field-qc-check"
+version = "0.1.0"
+description = "质控现场指标核对系统 — 上传指标 Excel 与制度红线，得到异常残差表与整改优先级清单"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "ChaosForge"}
+]
+keywords = ["医疗质控", "指标核对", "整改台账", "hospital-qc"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Healthcare Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Medical Science Apps",
+]
+
+dependencies = [
+    "scipy>=1.11",
+    "numpy>=1.25",
+    "pandas>=2.1",
+    "pydantic>=2.5",
+    "jsonschema>=4.21",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "jinja2>=3.1",
+    "openpyxl>=3.1",
+    "typer>=0.9",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-asyncio>=0.23",
+    "httpx>=0.26",
+]
+
+[project.scripts]
+fqcheck = "field_qc_check.cli.main:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["field_qc_check*"]
+exclude = ["tests*", "scripts*", "docs*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers"
+markers = [
+    "slow: 长耗时 benchmark（5000 行性能）；默认 CI 跳过，手动用 `pytest -m slow` 触发",
+]
